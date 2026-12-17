@@ -734,7 +734,7 @@ def process_dvd(drive, output_dir, handbrake_bin,
     disc_titles = parse_handbrake_titles(scan_output)
 
     if (ret != 0 and not disc_titles) or "Encrypted DVD support unavailable" in scan_output:
-        print(f"[STATUS] {tr('HandBrakeCLI kann diese DVD nicht lesen (Lesefehler/Kopierschutz); stelle sicher, dass AnyDVD den Zugriff ermöglicht.', 'HandBrakeCLI cannot read this DVD (read error/copy protection); make sure AnyDVD is providing access.')}")
+        print(f"[STATUS] {tr('HandBrakeCLI kann diese DVD nicht lesen. Für lesbare DVDs ist AnyDVD nicht erforderlich. Falls die Disc eine separate Zugriffslösung benötigt, musst du diese selbst und rechtmäßig bereitstellen (z. B. AnyDVD; nicht enthalten).', 'HandBrakeCLI cannot read this DVD. AnyDVD is not required for DVDs HandBrake can read. If the disc requires separate access software, you must provide it yourself and use it lawfully (for example, AnyDVD; not included).')}")
         sys.stdout.flush()
         return ret if ret != 0 else 1
 

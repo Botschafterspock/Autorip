@@ -435,11 +435,12 @@ TINFO:2,9,0,"00:41:50"
             drive = os.path.join(output_dir, "drive")
             with patch.object(ripper, "run_cmd_and_capture", return_value=(scan_output, 2)):
                 with patch.object(ripper, "process_bluray") as process_bluray:
-                    with redirect_stdout(output):
-                        result = ripper.process_dvd(drive, output_dir, "HandBrakeCLI")
+                    with patch.object(ripper, "LANGUAGE", "de"):
+                        with redirect_stdout(output):
+                            result = ripper.process_dvd(drive, output_dir, "HandBrakeCLI")
 
         self.assertEqual(result, 2)
-        self.assertIn("AnyDVD", output.getvalue())
+        self.assertIn("AnyDVD; nicht enthalten", output.getvalue())
         process_bluray.assert_not_called()
 
     def test_episode_encodings_run_in_parallel(self):

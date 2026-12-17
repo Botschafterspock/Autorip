@@ -21,7 +21,7 @@ Eine JavaFX-Anwendung zum Einlesen und Konvertieren von DVDs und Blu-rays unter 
 - MakeMKV CLI für Blu-ray-Verarbeitung
 - Ein optisches Laufwerk mit einer lesbaren DVD oder Blu-ray
 
-HandBrakeCLI und MakeMKV CLI werden nicht mitgeliefert. Trage ihre Pfade in der Anwendung ein oder stelle sicher, dass sie über `PATH` gefunden werden. MakeMKV wird nur für Blu-rays benötigt. Falls eine DVD nicht lesbar ist, muss das Laufwerk für HandBrake zugänglich sein; AnyDVD kann dabei erforderlich sein. Verwende die Software und Datenträger nur im Rahmen der geltenden Gesetze und mit entsprechender Berechtigung.
+HandBrakeCLI und MakeMKV CLI werden nicht mitgeliefert. Trage ihre Pfade in der Anwendung ein oder stelle sicher, dass sie über `PATH` gefunden werden. MakeMKV wird nur für Blu-rays benötigt. AnyDVD ist ebenfalls nicht enthalten und für DVDs, die HandBrake lesen kann, nicht erforderlich. Falls HandBrake eine Disc nicht lesen kann und eine separate Zugriffslösung nötig ist, muss der Nutzer diese selbst und im Rahmen der geltenden Gesetze bereitstellen. Verwende die Software und Datenträger nur mit entsprechender Berechtigung.
 
 ## Starten
 
@@ -64,7 +64,7 @@ Filme werden als `Zielordner/Filmname/Filmname.mkv` gespeichert. Serien werden a
 Die Python-Tests lassen sich mit der Standardbibliothek ausführen:
 
 ```powershell
-python -m unittest discover -s python -p "test_*.py"
+python python\test_ripper.py
 ```
 
 ## Direkter Python-Aufruf
