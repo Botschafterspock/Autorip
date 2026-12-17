@@ -1,0 +1,6 @@
+/target/
+/build/
+/dist/
+/python/__pycache__/
+/dependency-reduced-pom.xml
+*.py[cod]
